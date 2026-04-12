@@ -1,0 +1,51 @@
+# Gradle
+.gradle/
+build/
+gradle-*-bin.zip
+
+# IntelliJ Platform Gradle Plugin — downloaded SDK sandbox (do not commit)
+.intellijPlatform/
+
+# Local bootstrap
+.tools/
+
+# Compiled class files
+*.class
+*.jar
+
+# IntelliJ IDEA IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Local development IDE cache/indices
+.classpath
+.project
+.settings/
+*.launch
+.vscode/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Test outputs
+test-results/
+*.test
+
+# IDE temp files
+*.bak
+*.orig
+.gradle-test-kit/
+
+# Environment files (if using local setup)
+.env
+.env.local
+
+# Compiled Kotlin metadata
+*.kotlin_module

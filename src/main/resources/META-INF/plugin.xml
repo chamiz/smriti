@@ -1,0 +1,94 @@
+<idea-plugin>
+    <id>com.testtactix.smriti</id>
+    <name>Smriti - Copilot Memory</name>
+    <vendor email="hello@testtactix.com" url="">TestTactix</vendor>
+    <description><![CDATA[
+        <b>Smriti — Copilot Memory Plugin</b><br/>
+    <br/>
+    Smriti (Sanskrit: स्मृति, remembrance) gives GitHub Copilot persistent memory across sessions by managing a structured memory bank and auto-injecting context into .github/copilot-instructions.md.<br/>
+    <br/>
+    <b>Key Features:</b><br/>
+    • Memory Bank: Persistent context in memory-bank/ that survives session resets<br/>
+    • Auto-Inject: Automatically updates Copilot instructions on every change<br/>
+    • Focus Tab: Set your current task (editable)<br/>
+    • Decisions Tab: Log architectural decisions with details and tags (editable)<br/>
+    • Progress Tab: Track Done/Doing/Next items (editable)<br/>
+    • Patterns Tab: Define and track design patterns (editable)<br/>
+    <br/>
+    <b>Keyboard Shortcuts:</b><br/>
+    • Ctrl+Alt+Shift+M: Update Focus<br/>
+    • Ctrl+Alt+Shift+D: Log Decision<br/>
+    • Ctrl+Alt+Shift+K: Show Memory<br/>
+    <br/>
+    <b>Quick Start:</b><br/>
+    1. Open Smriti from View → Tool Windows → Smriti<br/>
+    2. Set your current focus in the Focus tab<br/>
+    3. Click "Save & Inject to Copilot"<br/>
+    4. Start chatting with Copilot — your project memory is injected automatically<br/>
+    5. Log decisions and update progress as you work<br/>
+    <br/>
+    <b>Auto-Generated Files:</b><br/>
+    • .smriti/state.json: Machine-readable memory state<br/>
+    • memory-bank/: Human-readable markdown (activeContext.md, decisionLog.md, systemPatterns.md, progress.md)<br/>
+    • .github/copilot-instructions.md: Auto-updated with your memory context<br/>
+    <br/>
+    For detailed documentation and best practices, see README.md and docs/ in the repository.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow
+            id="Smriti"
+            anchor="right"
+            icon="/icons/smriti.svg"
+            factoryClass="com.testtactix.smriti.ui.SmritiToolWindowFactory" />
+
+        <projectService
+            serviceImplementation="com.testtactix.smriti.services.MemoryBankService" />
+        <projectService
+            serviceImplementation="com.testtactix.smriti.services.MemoryFileService" />
+        <projectService
+            serviceImplementation="com.testtactix.smriti.services.ContextInjectorService" />
+        <projectService
+            serviceImplementation="com.testtactix.smriti.services.MemoryPersistenceService" />
+        <applicationService
+            serviceImplementation="com.testtactix.smriti.services.MemoryCompressorService" />
+        <notificationGroup
+            id="Smriti.Notifications"
+            displayType="BALLOON" />
+    </extensions>
+
+    <actions>
+        <action id="Smriti.UpdateContext"
+            class="com.testtactix.smriti.actions.UpdateContextAction"
+            text="Smriti: Update Focus"
+            description="Update the current focus context for Copilot">
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift M" />
+        </action>
+        <action id="Smriti.LogDecision"
+            class="com.testtactix.smriti.actions.LogDecisionAction"
+            text="Smriti: Log Decision"
+            description="Log an architectural decision">
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift D" />
+        </action>
+        <action id="Smriti.ShowMemory"
+            class="com.testtactix.smriti.actions.ShowMemoryAction"
+            text="Smriti: Show Memory Summary"
+            description="Open Smriti memory summary in editor">
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift K" />
+        </action>
+        <group id="Smriti.Menu" text="Smriti" popup="true">
+            <reference ref="Smriti.UpdateContext" />
+            <reference ref="Smriti.LogDecision" />
+            <reference ref="Smriti.ShowMemory" />
+            <add-to-group group-id="ToolsMenu" anchor="last" />
+        </group>
+    </actions>
+
+    <projectListeners>
+        <listener
+            class="com.testtactix.smriti.listeners.ProjectOpenListener"
+            topic="com.intellij.openapi.project.ProjectManagerListener" />
+    </projectListeners>
+</idea-plugin>
